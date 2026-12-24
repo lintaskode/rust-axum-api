@@ -2,74 +2,74 @@
 
 # Membangun REST API dengan Rust (Axum)
 
-### Runnable code for the Lintaskode Axum series (written in Indonesian)
+### Kode yang bisa langsung dijalankan untuk seri Axum di Lintaskode
 
-[![Read the series](https://img.shields.io/badge/Read_the_series-lintaskode.id-0369a1?style=for-the-badge)](https://lintaskode.id/blog/series/membangun-rest-api-dengan-rust-axum)
+[![Baca serinya](https://img.shields.io/badge/Baca_serinya-lintaskode.id-0369a1?style=for-the-badge)](https://lintaskode.id/blog/series/membangun-rest-api-dengan-rust-axum)
 
 ![Rust](https://img.shields.io/badge/Rust-1.100-b7410e?style=flat-square)
 ![Axum](https://img.shields.io/badge/Axum-0.8-555?style=flat-square)
 ![SQLx](https://img.shields.io/badge/SQLx-0.9-555?style=flat-square)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+![Lisensi](https://img.shields.io/badge/lisensi-MIT-green?style=flat-square)
 
-[Features](#-features) · [Architecture](#-architecture) · [Running locally](#-running-locally) · [Production](#-production) · [Security](#-security)
+[Daftar pelajaran](#-daftar-pelajaran) · [Arsitektur](#-arsitektur) · [Menjalankan di komputer](#-menjalankan-di-komputer) · [Server produksi](#-server-produksi) · [Keamanan](#-keamanan)
 
 </div>
 
-## ✨ Features
+## ✨ Daftar pelajaran
 
-One crate per article. Each folder holds the whole app as it stands after that lesson, so you can start anywhere.
+Satu artikel, satu *crate*. Setiap folder berisi aplikasi utuh sampai pelajaran tersebut, jadi kamu bisa mulai dari mana saja.
 
-| Lesson | Folder | Package | Article |
+| Pelajaran | Folder | Package | Artikel |
 |---|---|---|---|
-| 1. Routing, handlers, extractors | `bagian-01-server` | `server` | [Baca](https://lintaskode.id/blog/server-pertama-dengan-axum-dan-tokio) |
-| 2. Async: futures, tasks, blocking | `bagian-02-async` | `asinkron` | [Baca](https://lintaskode.id/blog/async-rust-future-task-dan-server-yang-macet) |
-| 3. PostgreSQL with SQLx | `bagian-03-database` | `database` | [Baca](https://lintaskode.id/blog/postgresql-dengan-sqlx-migrasi-dan-query-yang-dicek-compiler) |
-| 4. Error handling | `bagian-04-error` | `penanganan-error` | [Baca](https://lintaskode.id/blog/error-handling-axum-dari-result-ke-response-http) |
-| 5. Passwords, sessions, JWT | `bagian-05-auth` | `auth` | [Baca](https://lintaskode.id/blog/autentikasi-rust-argon2-sesi-dan-jwt) |
-| 6. Logging, rate limiting, CORS | `bagian-06-middleware` | `middleware` | [Baca](https://lintaskode.id/blog/middleware-axum-logging-rate-limit-dan-cors) |
-| 7. Integration tests | `bagian-07-testing` | `uji` | [Baca](https://lintaskode.id/blog/integration-test-rest-api-rust-dengan-postgresql) |
-| 8. Docker and deployment | `bagian-08-deploy` | `catat-api` | [Baca](https://lintaskode.id/blog/deploy-api-rust-dengan-docker-multi-stage) |
+| 1. Server pertama dengan Axum dan Tokio | `bagian-01-server` | `server` | [Baca](https://lintaskode.id/blog/server-pertama-dengan-axum-dan-tokio) |
+| 2. Async di Rust, dan kenapa server bisa macet | `bagian-02-async` | `asinkron` | [Baca](https://lintaskode.id/blog/async-rust-future-task-dan-server-yang-macet) |
+| 3. PostgreSQL dengan SQLx, query dicek compiler | `bagian-03-database` | `database` | [Baca](https://lintaskode.id/blog/postgresql-dengan-sqlx-migrasi-dan-query-yang-dicek-compiler) |
+| 4. Error handling: dari Result ke response HTTP | `bagian-04-error` | `penanganan-error` | [Baca](https://lintaskode.id/blog/error-handling-axum-dari-result-ke-response-http) |
+| 5. Autentikasi: Argon2, sesi, dan JWT | `bagian-05-auth` | `auth` | [Baca](https://lintaskode.id/blog/autentikasi-rust-argon2-sesi-dan-jwt) |
+| 6. Middleware: logging, rate limit, dan CORS | `bagian-06-middleware` | `middleware` | [Baca](https://lintaskode.id/blog/middleware-axum-logging-rate-limit-dan-cors) |
+| 7. Integration test dengan PostgreSQL sungguhan | `bagian-07-testing` | `uji` | [Baca](https://lintaskode.id/blog/integration-test-rest-api-rust-dengan-postgresql) |
+| 8. Docker multi-stage dan deploy ke VPS | `bagian-08-deploy` | `catat-api` | [Baca](https://lintaskode.id/blog/deploy-api-rust-dengan-docker-multi-stage) |
 
-Where an article shows a compiler error, the broken file is in that lesson's `error/` folder.
+Kalau sebuah artikel menampilkan error compiler, berkas rusaknya ada di folder `error/` pelajaran itu.
 
-## 🧭 Architecture
+## 🧭 Arsitektur
 
 ```mermaid
 flowchart LR
-    C[Client] -->|HTTPS| P[Reverse proxy]
+    C[Klien] -->|HTTPS| P[Reverse proxy]
     P --> M[Middleware]
-    M --> H[Axum handlers]
+    M --> H[Handler Axum]
     H -->|SQLx| D[(PostgreSQL)]
 ```
 
-| Part | Location |
+| Bagian | Lokasi |
 |---|---|
-| Cargo workspace and versions | `Cargo.toml`, `Cargo.lock` |
-| Lessons | `bagian-*/` |
-| Offline query cache | `bagian-*/.sqlx/` |
-| Local database | `compose.yaml` |
-| Docker image and server files | `bagian-08-deploy/` |
-| Verification script | `scripts/check.sh` |
+| Workspace Cargo dan versi dependensi | `Cargo.toml`, `Cargo.lock` |
+| Pelajaran | `bagian-*/` |
+| Cache query untuk mode offline | `bagian-*/.sqlx/` |
+| Database lokal | `compose.yaml` |
+| Image Docker dan berkas server | `bagian-08-deploy/` |
+| Skrip pemeriksaan | `scripts/check.sh` |
 
-## 💻 Running locally
+## 💻 Menjalankan di komputer
 
-Requirements: Git, a stable Rust toolchain 1.94 or newer, and Docker with Compose. The code was verified with Rust 1.100.1 on Linux (in Docker). Lesson 8 uses Unix signals, so on Windows run it in Docker or WSL.
+Yang dibutuhkan: Git, toolchain Rust stable versi 1.94 atau lebih baru, dan Docker dengan Compose. Kode sudah diperiksa dengan Rust 1.100.1 di Linux (di dalam Docker). Pelajaran 8 memakai sinyal Unix, jadi di Windows jalankan lewat Docker atau WSL.
 
-1. Clone the repository.
+1. Clone repositori.
 
    ```bash
    git clone https://github.com/lintaskode/rust-axum-api.git
    cd rust-axum-api
    ```
 
-2. Start PostgreSQL (needed from lesson 3).
+2. Jalankan PostgreSQL (dibutuhkan mulai pelajaran 3).
 
    ```bash
    docker compose up -d
    ```
 
-3. Run a lesson from its folder. Lessons 3 and 4 use the database `catat_dasar`; lessons 5 to 8 use `catat`.
+3. Jalankan pelajaran dari foldernya. Pelajaran 3 dan 4 memakai database `catat_dasar`, sedangkan pelajaran 5 sampai 8 memakai `catat`.
 
    ```bash
    cd bagian-05-auth
@@ -77,28 +77,28 @@ Requirements: Git, a stable Rust toolchain 1.94 or newer, and Docker with Compos
    cargo run
    ```
 
-The server listens on `http://127.0.0.1:3000`. The build checks SQL against `DATABASE_URL` if it is set. Set `SQLX_OFFLINE=true` to use the committed `.sqlx` cache instead.
+Server bisa diakses di `http://127.0.0.1:3000`. Saat build, SQL diperiksa ke `DATABASE_URL` kalau variabel itu diisi. Isi `SQLX_OFFLINE=true` untuk memakai cache `.sqlx` yang sudah ada di repositori.
 
-## 🚀 Production
+## 🚀 Server produksi
 
-This is teaching code and is not hosted anywhere. `bagian-08-deploy/` contains a multi-stage `Dockerfile`, a Compose file, and a Caddyfile example. The image was built and run locally. The steps on a real VPS with a public domain have not been executed.
+Ini kode untuk belajar dan tidak di-hosting di mana pun. Folder `bagian-08-deploy/` berisi `Dockerfile` multi-stage, berkas Compose, dan contoh Caddyfile. Image-nya sudah di-build dan dijalankan di komputer lokal. Langkah di VPS sungguhan dengan domain publik belum pernah dijalankan.
 
-## 🛠️ Commands
+## 🛠️ Perintah
 
-| Command | What it does |
+| Perintah | Kegunaan |
 |---|---|
-| `cargo run -p server` | Lesson 1 |
-| `cargo run -p asinkron --bin dasar` | Lesson 2, async basics |
-| `cargo run -p asinkron --bin asinkron` | Lesson 2, blocking demonstration |
-| `cargo run -p auth --example jwt` | Lesson 5, JWT comparison |
-| `cargo test -p uji` | Lesson 7 tests (needs the database) |
-| `bash scripts/check.sh` | Format, lint, test, and check that the broken examples still fail (needs `clippy`, `rustfmt`, and `sqlx-cli` 0.9) |
+| `cargo run -p server` | Pelajaran 1 |
+| `cargo run -p asinkron --bin dasar` | Pelajaran 2, dasar-dasar async |
+| `cargo run -p asinkron --bin asinkron` | Pelajaran 2, demonstrasi blocking |
+| `cargo run -p auth --example jwt` | Pelajaran 5, perbandingan JWT |
+| `cargo test -p uji` | Tes pelajaran 7 (butuh database) |
+| `bash scripts/check.sh` | Cek format, lint, tes, dan memastikan contoh rusak tetap gagal (butuh `clippy`, `rustfmt`, dan `sqlx-cli` 0.9) |
 
-## 🔒 Security
+## 🔒 Keamanan
 
-The passwords in `compose.yaml` and `.env.example` files are local placeholders. Never use them on a server. Do not commit a real `.env` file or a database dump.
+Password di `compose.yaml` dan berkas `.env.example` hanya contoh untuk lokal. Jangan pernah dipakai di server. Jangan commit berkas `.env` asli atau dump database.
 
 <div align="center">
 <br>
-<sub>© Lintaskode · <a href="https://lintaskode.id">lintaskode.id</a> · MIT License</sub>
+<sub>© Lintaskode · <a href="https://lintaskode.id">lintaskode.id</a> · Lisensi MIT</sub>
 </div>
