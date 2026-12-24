@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE sesi SET terakhir_dipakai = now()\n             WHERE token_hash = $1\n               AND kedaluwarsa > now()\n               AND terakhir_dipakai > now() - interval '30 minutes'\n             RETURNING pengguna_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "pengguna_id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "sesi",
+            "name": "pengguna_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bytea"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "4ae4ce989030cf30fc16bbade92c8e1f63f9683e2f96474eaaa2a43ef3d738d4"
+}

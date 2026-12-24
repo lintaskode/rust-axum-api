@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO sesi (token_hash, pengguna_id, kedaluwarsa)\n         VALUES ($1, $2, now() + interval '8 hours')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bytea",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2d180d8610ad06fd406443c8a786692043722ec11187420ee07dcf3efacc0f76"
+}

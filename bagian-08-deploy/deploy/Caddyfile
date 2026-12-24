@@ -1,0 +1,5 @@
+# Ganti api.example.com dengan domain yang DNS-nya mengarah ke servermu.
+# Caddy mengurus sertifikat HTTPS dan mengisi X-Forwarded-For.
+api.example.com {
+    reverse_proxy 127.0.0.1:3000
+}

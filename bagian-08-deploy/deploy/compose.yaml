@@ -1,0 +1,42 @@
+name: catat
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: catat
+      POSTGRES_DB: catat
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?isi DB_PASSWORD di .env}
+    volumes:
+      # Sejak PostgreSQL 18, volume dipasang di /var/lib/postgresql.
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "catat", "-d", "catat"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    image: catat-api:${VERSI:-latest}
+    build:
+      context: ../..
+      dockerfile: bagian-08-deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://catat:${DB_PASSWORD}@db:5432/catat
+      ASAL_CORS: ${ASAL_CORS:-}
+      PERCAYA_PROXY: ${PERCAYA_PROXY:-false}
+    # Hanya bisa diakses dari server itu sendiri. Publik lewat reverse proxy.
+    ports:
+      - "127.0.0.1:${PORT_API:-3000}:3000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:

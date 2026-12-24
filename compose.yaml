@@ -1,0 +1,23 @@
+# Database untuk latihan di komputer sendiri (bagian 3 sampai 7).
+# Password di bawah hanya untuk lokal. Jangan dipakai di server.
+name: rust-axum-api
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: catat
+      POSTGRES_PASSWORD: catat-lokal
+      POSTGRES_DB: catat
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - data:/var/lib/postgresql
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "catat", "-d", "catat"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  data:

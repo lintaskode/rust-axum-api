@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, kategori, jumlah, keterangan, dibuat\n           FROM pengeluaran\n           WHERE $1::text IS NULL OR kategori = $1\n           ORDER BY id DESC\n           LIMIT 100",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kategori",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "kategori"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "jumlah",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "jumlah"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "keterangan",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "keterangan"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "dibuat",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "dibuat"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "291d1ee440f3d8b7e4ecfd00516ca5d83955e7237ffcec7afe512cf4d00d1c20"
+}

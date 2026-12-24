@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM sesi WHERE pengguna_id = $1 AND kedaluwarsa <= now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "80b55b46d73dd1b8774b9380761ee60221c23489df237eebe83ec73376af0bc9"
+}

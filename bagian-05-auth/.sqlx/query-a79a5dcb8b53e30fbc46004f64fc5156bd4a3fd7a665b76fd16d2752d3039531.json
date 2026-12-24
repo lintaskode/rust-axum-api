@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO pengguna (username, password_hash) VALUES ($1, $2)\n         ON CONFLICT (username) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a79a5dcb8b53e30fbc46004f64fc5156bd4a3fd7a665b76fd16d2752d3039531"
+}

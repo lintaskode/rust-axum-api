@@ -1,0 +1,79 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO pengeluaran (pengguna_id, kategori, jumlah, keterangan)\n           VALUES ($1, $2, $3, $4)\n           RETURNING id, kategori, jumlah, keterangan, dibuat",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "kategori",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "kategori"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "jumlah",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "jumlah"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "keterangan",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "keterangan"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "dibuat",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "pengeluaran",
+            "name": "dibuat"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "943088dcebf3bcb4bade201ea4b239301df2f4a2b4d41dc825c3e23f2c7a6a3f"
+}

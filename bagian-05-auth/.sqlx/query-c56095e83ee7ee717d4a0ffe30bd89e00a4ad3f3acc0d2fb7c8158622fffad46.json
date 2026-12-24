@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM pengeluaran WHERE id = $1 AND pengguna_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c56095e83ee7ee717d4a0ffe30bd89e00a4ad3f3acc0d2fb7c8158622fffad46"
+}
